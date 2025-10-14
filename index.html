@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bookmark</title>
+
+    <link rel="stylesheet" href="./css/all.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=PT+Sans+Caption:wght@400;700&family=Pacifico&family=Righteous&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./css/bootstrap.min.css" />
+    <link rel="stylesheet" href="./css/main.css" />
+  </head>
+  <body>
+    <section class="contact py-5">
+      <div class="title text-center pb-5">
+        <h1 class="text-capitalize">Bookmarker</h1>
+      </div>
+
+      <p class="dot w-75 mx-auto mt-4"></p>
+
+      <div class="title-2 text-center pt-2">
+        <h2 class="mx-0">
+          <span class="span-1"
+            ><i class="fa-solid fa-bookmark"></i>Bookmark your</span
+          ><span class="span-2">
+            favorite sites<i class="fa-solid fa-bookmark"></i
+          ></span>
+        </h2>
+      </div>
+    </section>
+
+    <section class="contact-form w-75 mx-auto">
+      <div class="mb-4">
+        <label for="productName" class="form-label"
+          ><i class="fa-solid fa-book-bookmark"></i> Site Name</label
+        >
+        <input
+        oninput="isproductinputsValid(productRegex.productNameRegex,this)"
+          type="text"
+          class="form-control"
+          id="productName"
+          placeholder="Bookmark Name"
+        />
+
+        <p class="text-danger fs-6 fw-medium mt-2 d-none">
+            Site name must contain at least 3 characters
+          </p>
+
+      </div>
+      <div class="mb-3">
+        <label for="ProductUrl" class="form-label"
+          ><i class="fa-solid fa-link"></i> Site URL</label
+        >
+        <input
+        oninput="isproductinputsValid(productRegex.productUrlRegex,this)"
+          type="url"
+          class="form-control"
+          id="ProductUrl"
+          placeholder="Website URL"
+        />
+
+        <p class="text-danger fs-6 fw-medium mt-2 d-none">
+            Site URL must be a valid one
+          </p>
+
+      </div>
+
+      <div class="text-center pt-2">
+        <button
+          onclick="addProduct()"
+          class="btn px-5  btn-danger text-light"
+          id="addBtn"
+        >
+          Submit
+        </button>
+        <button
+          onclick="updateProduct()"
+          class="btn px-5 py-2 btn-warning text-light d-none"
+          id="updateBtn"
+        >
+          Update Product
+        </button>
+      </div>
+    </section>
+
+    <div class="search-input py-5" >
+      <input
+      oninput="searchproduct(this)"
+        type="search"
+        class="form-control w-50 mx-auto"
+        id="searchInput"
+        placeholder="Search By Website Name..."
+      />
+    </div>
+
+    <p class="dotted w-75 mx-auto mt-4"></p>
+
+
+
+    <section id="row" class="w-100 d-flex  justify-content-around mx-auto text-center">
+      <table class="w-75 table bg-white" >
+        <thead class="" >
+          <tr>
+            <th>Index</th>
+            <th>Website Name</th>
+            <th>visit</th>
+            <th>update</th>
+            <th>Delete</th>
+          </tr>
+        </thead>
+
+
+
+
+        <tbody id="rowData" class="border  border-bottom border-start border-end text-center">
+         
+
+
+          
+
+
+        </tbody>
+
+
+      </table>
+    </section>
+
+    
+
+    
+
+    <script src="./js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="./js/main.js"></script>
+  </body>
+</html>
